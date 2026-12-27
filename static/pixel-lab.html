@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lorenzo Lamberti · Aerial Robotics & AI</title>
+<style>
+*{box-sizing:border-box}body{max-width:980px;margin:auto;padding:0 32px;color:#243347;font:16px/1.6 system-ui,sans-serif}
+a{color:#056ba6;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+nav,header,article,.line,footer,.links{display:flex;align-items:center;gap:24px}
+nav,footer{font-size:14px;padding:22px 0;border-bottom:1px solid #e3ebef}nav a{color:#33485e}nav a:first-child{margin-right:auto;font-weight:700;letter-spacing:-.4px;font-size:17px}
+nav svg{width:44px;vertical-align:middle;margin-right:8px}
+header{padding:55px 0 42px;gap:52px}h1,h2,h3{line-height:1.22;margin:0;color:#12243b;letter-spacing:-.04em}h1{font-size:clamp(34px,5vw,51px)}h2{font-size:27px}h3{font-size:19px;letter-spacing:-.02em}h3 a{color:inherit}
+small,time{color:#126893;font:600 12px/1.5 monospace;letter-spacing:.07em}header small{display:block;margin-bottom:10px;letter-spacing:.13em}
+figure{margin:0;position:relative;flex:0 0 234px}img{width:100%;display:block;border-radius:50%;aspect-ratio:1;object-fit:cover;background:#e6f4fb}
+figure svg{position:absolute;width:50%;bottom:-1%;left:-8%;filter:drop-shadow(0 3px 0 white)}
+.links,.line a,article a:not(h3 a){font-size:14px;font-weight:600}.links{flex-wrap:wrap;gap:5px 19px}
+.line,footer{justify-content:space-between}.line,section>h2{padding-bottom:15px;border-bottom:1px solid #dce5eb}
+article{padding:24px 0;border-bottom:1px solid #ebeff3}article svg{width:24%;flex-shrink:0;border-radius:7px}article p{font-size:14px;color:#536478;margin:6px 0}article b{color:#283b4e}
+section{margin-bottom:48px}em{color:#a44907;font:600 12px system-ui}details{padding:14px 0;border-bottom:1px solid #edf1f4}summary{cursor:pointer;font-weight:600}time{display:inline-block;width:125px}footer{border-top:1px solid #e3ebef}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}figure svg{animation:hovering 3s ease-in-out infinite alternate}@keyframes hovering{to{transform:translateY(-9px)}}@supports(animation-timeline:view()){article,details{animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 75%}@keyframes appear{from{transform:translateY(14px);opacity:.25}}}}
+@media(max-width:720px){body{padding:0 20px}header{flex-direction:column-reverse;align-items:start;gap:22px;padding:30px 0}figure{width:142px;flex:auto;align-self:center}nav{gap:13px;font-size:13px}nav span{display:none}nav svg{margin:0;width:34px}article{display:block}article svg{width:100%;max-width:280px;display:block;margin-bottom:15px}.line{gap:8px}.line a{white-space:nowrap}h2{font-size:22px}time{display:block;width:auto}}
+.talk{display:grid;grid-template-columns:135px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid #ebeff3;align-items:center}.talk .links{gap:12px}@media(max-width:720px){nav{flex-wrap:wrap;gap:10px}nav a:first-child{margin-right:0}.talk{grid-template-columns:1fr auto}.talk time{grid-column:1/-1}.talk .links{flex-direction:column}} </style>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="quad" fill="#192d45" shape-rendering="crispEdges">
+<path d="M5 0h3v2h12V0h3v2h5v1h-5v4h-3V4H8v3H5V3H0V2h5z" fill="#657f97"/>
+<path d="M1 6h3V5h2v1h3V5h2V4h6v1h2v1h3V5h2v1h4v1h-4v4h-4v-1h-2v3h-2v2h-4v-2h-2v-3H8v1H4V7H0V6z"/>
+<path fill="#fff" d="M10 6h8v2h-8zM5 7h2v1H5zM21 7h2v1h-2z"/>
+<path fill="#39b9ed" d="M10 8h8v2h-8zM13 12h2v2h-2z"/>
+<path fill="#ff8335" d="M4 3h4v1H4zM20 3h4v1h-4zM5 9h2v1H5zM21 9h2v1h-2z"/>
+</g></defs></svg>
+<nav><a href="#top" aria-label="Home"><svg viewBox="0 0 28 15"><use href="#quad"/></svg><span>Lorenzo Lamberti</span></a><a href="#research">Research</a><a href="#slides">Slides</a><a href="#experience">Experience</a><a href="https://lorenzolamberti94.github.io/publications/">Publications</a><a href="https://lorenzolamberti94.github.io/cv/">CV ↗</a></nav>
+<header><div><small>AERIAL ROBOTICS &amp; EDGE AI</small>
+<h1>Lorenzo Lamberti</h1>
+<p>I’m a postdoctoral researcher at <a href="https://iis.ee.ethz.ch/people.html">ETH Zurich</a> and <a href="https://idsia-robotics.github.io/nanorobotics/">USI–SUPSI IDSIA</a>. I work on a simple question: how much can a drone learn to do with just a tiny onboard computer?</p>
+<p>I build vision systems that help nano-drones estimate their motion, map their surroundings and fly autonomously. My tools include event cameras, visual odometry and TinyML.</p>
+<div class="links"><a href="mailto:llamberti@iis.ee.ethz.ch">Email</a><a href="https://scholar.google.com/citations?user=Ao6WHDgAAAAJ">Google Scholar</a><a href="https://github.com/LorenzoLamberti94">GitHub</a><a href="https://www.linkedin.com/in/lorenzo-lamberti/">LinkedIn</a><a href="https://lorenzolamberti94.github.io/uploads/resume.pdf">CV ↓</a></div></div>
+<figure><img alt="Lorenzo Lamberti" src="https://lorenzolamberti94.github.io/media/authors/lorenzo-lamberti_hu_764fe312d46a14fd.jpg"><svg viewBox="0 0 28 15"><use href="#quad"/></svg></figure></header>
+<section id="research"><div class="line"><h2>Selected publications</h2><a href="https://lorenzolamberti94.github.io/publications/">View all →</a></div>
+<article><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" fill="#102942"/><g id="events"/><path d="M0 61Q26 64 40 39T90 27" stroke="#fff" stroke-dasharray="2 2" fill="none"/><use href="#quad" x="76" y="16"/></svg>
+<div><small>CVPR Workshops · 2026</small> &nbsp; <em>★ Best Paper Award</em><h3><a href="https://arxiv.org/abs/2604.08060">TinyDEVO: Deep Event-Based Visual Odometry on Ultra-Low-Power Multi-Core Microcontrollers</a></h3><p>Alessandro Marchei, <b>Lorenzo Lamberti</b>, Daniele Palossi, Luca Benini</p><div class="links"><a href="https://arxiv.org/pdf/2604.08060">PDF ↗</a><a href="https://youtu.be/wUx0V9psvUk">Video ↗</a><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2026%20CVPR%20-%20TinyDEVO/slides.pdf">Slides ↗</a><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2026%20CVPR%20-%20TinyDEVO/poster.pdf">Poster ↗</a></div></div></article>
+<article><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" fill="#e1f4ff"/><g id="mountains"/><use href="#quad" x="24" y="12"/><use href="#quad" transform="translate(82 21) scale(.65)"/></svg>
+<div><small>arXiv · 2026</small><h3><a href="https://arxiv.org/abs/2603.01850">Tiny-DroNeRF: Tiny Neural Radiance Fields Aboard Federated Learning-Enabled Nano-Drones</a></h3><p>Ilenia Carboni, Elia Cereda, <b>Lorenzo Lamberti</b>, Daniele Malpetti, Francesco Conti, Daniele Palossi</p><a href="https://arxiv.org/pdf/2603.01850">PDF ↗</a></div></article>
+<article><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" fill="#fff1df"/><path d="M0 65Q30 65 56 34T120 6" stroke="#d56d23" stroke-dasharray="3 2" fill="none"/><path d="M73 40V8h30v32zM15 66V21h43v45z" fill="none" stroke="#e99651" stroke-width="4"/><use href="#quad" transform="translate(15 31) scale(1.5)"/></svg>
+<div><small>arXiv · 2023</small><h3><a href="https://arxiv.org/abs/2312.08991">A Sim-to-Real Deep Learning-based Framework for Autonomous Nano-drone Racing</a></h3><p><b>Lorenzo Lamberti</b>, Elia Cereda, Gabriele Abbate, Lorenzo Bellone et al.</p><a href="https://arxiv.org/pdf/2312.08991">PDF ↗</a> &nbsp; <a href="https://github.com/LorenzoLamberti94/slides/blob/main/2023%20RAL%20-%20drone%20racing/A%20Sim-to-Real%20Deep%20Learning-based%20Framework%20for%20Autonomous%20Nano-drone%20Racing.pdf">Slides ↗</a></div></article></section>
+<section id="slides"><div class="line"><h2>Slides &amp; posters</h2><a href="https://github.com/LorenzoLamberti94/slides">GitHub ↗</a></div>
+<div class="talk"><time>2026 CVPR</time><span>TinyDEVO</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2026%20CVPR%20-%20TinyDEVO/slides.pdf">Slides ↗</a><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2026%20CVPR%20-%20TinyDEVO/poster.pdf">Poster ↗</a></div></div>
+<div class="talk"><time>2026 ETH Zurich</time><span>How to write your first paper</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2026%20ETH%20Zurich%20-%20How%20to%20write%20your%20first%20paper/How%20to%20survive%20your%20first%20paper%20writing.pdf">Slides ↗</a></div></div>
+<div class="talk"><time>2025 NOMS</time><span>How far to the edge can we go?</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2025%20NOMS%20-%20How%20far%20edge%20can%20we%20go/Lorenzo_Lamberti_NOMS2025.pdf">Slides ↗</a></div></div>
+<div class="talk"><time>2024</time><span>PhD thesis presentation</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2024%20-%20PhD%20Thesis/Thesis%20presentation.pdf">Slides ↗</a></div></div>
+<details><summary>Earlier presentations (10)</summary>
+<div class="talk"><time>2024 CAS-ED</time><span>Event-based perception on autonomous nano-drones</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2024%20CAS-ED%20-%20Best%20Poster%20Award/Event-based%20perception%20on%20autonomous%20nano-drones.pdf">Poster ↗</a></div></div>
+<div class="talk"><time>2024 ERF</time><span>Global and local navigation</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2024%20ERF%20-%20global%20local/ERF2024%20-%20presentation.pdf">Slides ↗</a></div></div>
+<div class="talk"><time>2023 RAL</time><span>Sim-to-real nano-drone racing</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2023%20RAL%20-%20drone%20racing/A%20Sim-to-Real%20Deep%20Learning-based%20Framework%20for%20Autonomous%20Nano-drone%20Racing.pdf">Slides ↗</a></div></div>
+<div class="talk"><time>2023 DATE</time><span>Autonomous exploration</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2023%20DATE%20-%20exploration/DATE2023_ASD3.3_LorenzoLamberti.pdf">Slides ↗</a></div></div>
+<div class="talk"><time>2023 ICECS</time><span>Multisensory integration</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2023%20ICECS%20-%20Mahyar%20integration/ICECS_Mutli_Sensory_Poster.pdf">Poster ↗</a></div></div>
+<div class="talk"><time>2022 AICAS</time><span>Tiny-PULP-Dronets</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2022%20AICAS%20-%20Tiny-PULP-Dronets/AICAS2022_8SpecialSession_134_LorenzoLamberti.pdf">Slides ↗</a></div></div>
+<div class="talk"><time>2022 CVPR</time><span>C-BREAD</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2022%20CVPR%20-%20C-BREAD/Poster%20AIXSummit.pdf">Poster ↗</a></div></div>
+<div class="talk"><time>2021 AICAS</time><span>PULP-DroNet V2</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2021%20AICAS%20-%20PULP-DroNet%20V2/AICAS%20Presentation.pdf">Slides ↗</a></div></div>
+<div class="talk"><time>2021 ISCAS</time><span>License plate recognition</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2021%20ISCAS%20-%20License%20Plates/ISCAS2021-E3L-03-2228.pdf">Slides ↗</a></div></div>
+<div class="talk"><time>2019</time><span>Master’s thesis presentation</span><div class="links"><a href="https://github.com/LorenzoLamberti94/slides/blob/main/2019%20-%20Master's%20Degree/slides.pdf">Slides ↗</a></div></div>
+</details></section>
+<section id="experience"><h2>Experience &amp; education</h2>
+<details open><summary><time>Present</time>ETH Zurich &amp; IDSIA</summary>Postdoctoral research in miniaturized robotics and edge AI.</details>
+<details><summary><time>2023</time>University of Zurich</summary>Visiting PhD student in the Robotics and Perception Group. I studied nano-drone racing with event cameras and deep reinforcement learning.</details>
+<details><summary><time>2020</time>GreenWaves Technologies</summary>AI embedded application engineer. I developed optical character recognition models for the GAP8 microcontroller.</details>
+<details><summary><time>2019</time>Datalogic USA</summary>AI research intern in Pasadena, working on industrial text recognition.</details>
+<details><summary><time>2013–2024</time>University of Bologna</summary><p>2020–2024 · PhD in Electronic Engineering<br>2016–2019 · MSc in Electronic Engineering<br>2013–2016 · BSc in Electronic and Telecommunications Engineering</p></details></section>
+<!-- Add confirmed hobbies here. -->
+<footer><a href="mailto:llamberti@iis.ee.ethz.ch">llamberti@iis.ee.ethz.ch</a><a href="#top">Back to top ↑</a></footer>
+<script>
+function block(id,x,y,w,h,color){
+ const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+ for(const [k,v] of Object.entries({x,y,width:w,height:h,fill:color}))r.setAttribute(k,v);
+ document.getElementById(id).append(r);
+}
+for(let x=0;x<120;x+=2){
+ for(let layer=0;layer<3;layer++){
+ const y=2*Math.round(18+layer*7+5*Math.sin(x/12+layer*3)+2*Math.cos(x/5));
+ block('mountains',x,y,2,70,['#aacfe7','#649cbc','#316787'][layer]);
+ }
+ for(let i=0;i<8;i++){
+ const y=35+20*Math.sin(x/21+i*0.19)+8*Math.cos(x*i);
+ block('events',x,Math.round(y),1,1,i%2?'#ff8b57':'#57d6ff');
+ }
+}
+</script><style>
+body:has(dialog[open]){overflow:hidden}dialog{border:0;border-radius:12px;padding:0;width:min(1100px,96vw);max-width:96vw;color:inherit}
+dialog::backdrop{background:#12243bc9}
+.bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding:12px;font-size:14px}
+.bar strong{margin-right:auto;max-width:70%}
+button{background:#ebf4fa;color:#135b83;font:inherit;cursor:pointer;border:none;padding:7px 13px;border-radius:6px}
+button:disabled{opacity:.5;cursor:default}
+#screen{height:68dvh;overflow:auto;background:#e6edf2;display:grid;place-items:center}
+canvas{display:block;max-width:100%;max-height:68dvh}
+#screen.zoom{display:block}
+.zoom canvas{max-width:none;max-height:none;width:180%}
+[hidden]{display:none}
+</style>
+<dialog id="reader" aria-labelledby="deck">
+<div class="bar"><strong id="deck"></strong><a id="save" download>Download PDF</a><button id="closeDeck">Close ×</button></div>
+<div id="screen"><span role="status" id="message"></span><canvas id="pageCanvas" hidden></canvas></div>
+<div class="bar"><button id="prev">← Previous</button><span id="counter" aria-live="polite"></span><button id="next">Next →</button><button id="zoom">Zoom in</button></div>
+</dialog>
+<script type="module">
+const el=id=>document.getElementById(id);
+const reader=el('reader'), canvas=el('pageCanvas'), screenBox=el('screen');
+const revision='f4dfb5abb7936d8087363441da284bee17372aed';
+const cdn='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+let file,number,session=0,objectURL,controller;
+function zoom(on){
+ screenBox.classList.toggle('zoom',on);
+ el('zoom').textContent=on?'Fit page':'Zoom in';
+ screenBox.scrollTo(0,0);
+}
+function status(text){
+ el('message').textContent=text;
+ el('message').hidden=!text;
+ canvas.hidden=!!text;
+ for(const id of ['next','prev','zoom'])el(id).disabled=!!text;
+}
+async function render(n){
+ const token=session;
+ status('Loading page…');
+ try{
+  const page=await file.getPage(n);
+  if(token!==session)return;
+  const size=page.getViewport({scale:1});
+  const viewport=page.getViewport({scale:2200/Math.max(size.width,size.height)});
+  canvas.width=viewport.width;canvas.height=viewport.height;
+  await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+  if(token!==session)return;
+  number=n;
+  status('');
+  el('counter').textContent=n+' / '+file.numPages;
+  el('prev').disabled=n===1;el('next').disabled=n===file.numPages;
+  screenBox.scrollTo(0,0);
+ }catch{if(token===session)status('This page could not be displayed. Download the PDF above.')}
+}
+async function openDeck(link){
+ const token=++session;
+ const path=link.href.split('/blob/main/')[1];
+ const remote='https://raw.githubusercontent.com/LorenzoLamberti94/slides/'+revision+'/'+path;
+ const local=new URL('slides/'+path,location.href);
+ const save=el('save');
+ save.href=remote;
+ save.download=decodeURIComponent(path.split('/').pop());
+ el('deck').textContent=link.closest('.talk')?.querySelector('span').textContent || link.closest('article').querySelector('h3').textContent;
+ el('counter').textContent='';
+ zoom(false);status('Loading PDF…');reader.showModal();
+ controller=new AbortController();
+ try{
+  let data;
+  for(const url of [local,remote]){
+   try{
+    const response=await fetch(url,{signal:controller.signal});
+    if(!response.ok)continue;
+    const blob=await response.blob();
+    if(await blob.slice(0,5).text()!=='%PDF-')continue;
+    if(token!==session)return;
+    save.href=objectURL=URL.createObjectURL(new Blob([blob],{type:'application/pdf'}));
+    data=await blob.arrayBuffer();break;
+   }catch{if(token!==session)return}
+  }
+  if(!data)throw Error();
+  const pdf=await import(cdn+'pdf.min.mjs');
+  pdf.GlobalWorkerOptions.workerSrc=cdn+'pdf.worker.min.mjs';
+  const doc=await pdf.getDocument({data,isEvalSupported:false}).promise;
+  if(token!==session){doc.destroy();return}
+  file=doc;render(1);
+ }catch{if(token===session)status('Preview unavailable. Use Download PDF to open the file.')}
+}
+for(const link of document.querySelectorAll('a[href*="/slides/blob/main/"]')){
+ link.textContent=link.textContent.replace(' ↗','');
+ link.setAttribute('aria-haspopup','dialog');
+ link.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();openDeck(link)}};
+}
+el('closeDeck').onclick=()=>reader.close();
+reader.onclose=()=>{
+ lastWheel=-Infinity;session++;controller.abort();file?.destroy();file=null;
+ if(objectURL)URL.revokeObjectURL(objectURL);
+ objectURL=null;canvas.width=0;
+};
+el('prev').onclick=()=>render(number-1);
+el('next').onclick=()=>render(number+1);
+el('zoom').onclick=()=>zoom(!screenBox.classList.contains('zoom'));
+// Treat a continuous trackpad gesture as one turn, including its momentum.
+let wheelDistance=0, lastWheel=-Infinity, turned=false;
+reader.addEventListener('wheel',e=>{
+ if(e.ctrlKey || e.metaKey || screenBox.classList.contains('zoom'))return;
+ e.preventDefault();
+ if(!e.deltaY || Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?screenBox.clientHeight:1);
+ if(e.timeStamp-lastWheel>160 || wheelDistance*delta<0){
+  wheelDistance=0;
+  turned=false;
+ }
+ lastWheel=e.timeStamp;
+ if(turned)return;
+ wheelDistance+=delta;
+ if(Math.abs(wheelDistance)<32)return;
+ turned=true;
+ el(wheelDistance>0?'next':'prev').click();
+},{passive:false});
+reader.onkeydown=e=>{
+ if(e.key==='ArrowRight')el('next').click();
+ if(e.key==='ArrowLeft')el('prev').click();
+};
+</script></body></html>
