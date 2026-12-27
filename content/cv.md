@@ -6,31 +6,12 @@ type: landing
 design:
   spacing: '5rem'
 
-# Note: `username` refers to the user's folder name in `content/authors/`
-
-# Page sections
+# The entries come from data/authors/lorenzo-lamberti.yaml, where scripts/sync_cv.py
+# writes the experience and education found in the LaTeX CV (cv/template.tex).
 sections:
-  - block: Awards
+  - block: resume-experience
     content:
-      title: Wip
-  # - block: resume-experience
-  #   content:
-  #     username: me
-  #   design:
-  #     # Hugo date format
-  #     date_format: 'January 2006'
-  #     # Education or Experience section first?
-  #     is_education_first: false
-  # - block: resume-skills
-  #   content:
-  #     title: Skills & Hobbies
-  #     username: me
-  # - block: resume-awards
-  #   content:
-  #     title: Awards
-  #     username: me
-  # - block: resume-languages
-  #   content:
-  #     title: Languages
-  #     username: me
+      username: lorenzo-lamberti
+    design:
+      is_education_first: false
 ---
