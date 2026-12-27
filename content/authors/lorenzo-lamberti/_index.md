@@ -1,6 +1,6 @@
 ---
 name: Lorenzo Lamberti
-title: PhD Researcher
+title: Postdoc Researcher
 
 organizations:
   - name: ETH Zurich

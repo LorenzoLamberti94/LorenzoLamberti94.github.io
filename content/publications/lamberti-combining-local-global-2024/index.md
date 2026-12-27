@@ -1,5 +1,5 @@
 ---
-title: Combining Local and~Global Perception for~Autonomous Navigation on~Nano-UAVs
+title: Combining Local and Global Perception for Autonomous Navigation on Nano-UAVs
 authors:
 - Lorenzo Lamberti
 - Georg Rutishauser

@@ -7,7 +7,7 @@ authors:
 - Lorenzo Bellone
 - Victor Javier Kartsch Morinigo
 - Michał Barciś
-- ́ Agata Barci\
+- Agata Barciś
 - Alessandro Giusti
 - Francesco Conti
 - Daniele Palossi
