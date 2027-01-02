@@ -1,4 +1,7 @@
 ---
+image_alt: Training and onboard imagery from a corridor, office, narrow tunnel and street
+image_credit: Figure 8
+image_source: https://arxiv.org/pdf/2607.12593#page=13
 title: Improving Autonomous Nano-Drones Performance via Automated End-to-End Optimization
   and Deployment of DNNs
 authors:

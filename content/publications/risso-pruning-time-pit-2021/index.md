@@ -1,4 +1,7 @@
 ---
+image_alt: Training flow for the Pruning in Time architecture optimizer
+image_credit: Figure 1
+image_source: https://arxiv.org/pdf/2203.14768#page=3
 title: 'Pruning In Time (PIT): A Lightweight Network Architecture Optimizer for Temporal
   Convolutional Networks'
 authors:

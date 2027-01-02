@@ -1,0 +1,66 @@
+{{ $github := index (where (index hugo.Data.authors site.Home.Params.profile).links "icon" "brands/github") 0 }}
+{{ $projects := (where site.RegularPages "Section" "projects").ByWeight }}
+{{ $repos := where $projects "Params.personal" "ne" true }}
+<section id="open-source" class="folio-section" aria-label="Open-source">
+  <div class="section-title" id="projects">
+    <h2>Open-source<a class="talk-page" href="{{ $github.url }}?tab=repositories" title="More on GitHub" aria-label="More on GitHub">↗</a></h2>
+    {{ partial "portfolio/slider.html" (dict "id" "project-track" "count" (len $repos) "item" "project" "previous" "Previous" "next" "Next") }}
+  </div>
+  <div class="slider-track project-list" id="project-track" tabindex="0" role="group" aria-label="Open-source projects">
+    {{ range $repos }}
+      <article>
+        <div>
+          {{ if .Params.logo }}
+            <h3><a href="{{ (index .Params.links 0).url }}">{{ partial "portfolio/project-logo.html" . }}</a></h3>
+          {{ else }}
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          {{ end }}
+          <p>{{ .Summary | plainify }}</p>
+          {{ with .Params.links }}{{ with index . 0 }}
+            {{ partial "portfolio/project-link.html" . }}
+          {{ end }}{{ end }}
+        </div>
+      </article>
+    {{ end }}
+  </div>
+</section>
+{{ with where $projects "Params.personal" true }}
+<section id="personal-projects" class="folio-section" aria-label="Personal projects">
+  {{ if $.IsHome }}{{ partial "portfolio/rover.html" $ }}{{ end }}
+  <div class="section-title"><h2>Personal projects</h2></div>
+  <div class="paper-list">
+    {{ range . }}
+      {{ $project := . }}
+      <article class="paper-row">
+        {{ with partial "portfolio/media.html" (dict "page" . "pattern" "preview.mp4") }}
+          <div class="paper-thumbnail project-preview">
+            <video controls muted loop playsinline preload="none" aria-label="{{ $project.Params.preview_alt | default $project.Title }}"
+              {{ with partial "portfolio/media.html" (dict "page" $project "pattern" "preview.webp") }}poster="{{ .RelPermalink }}"{{ end }}>
+              <source src="{{ .RelPermalink }}" type="video/mp4">
+            </video>
+            <button type="button" hidden aria-label="Play preview">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <path class="play" d="M4 2l10 6-10 6Z"/><path class="pause" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+              </svg>
+            </button>
+          </div>
+        {{ else }}
+          {{ with .Params.map_preview }}
+            <a class="paper-thumbnail project-cover" href="{{ $project.RelPermalink }}">
+              <img loading="lazy" src="{{ . }}" alt="{{ $project.Params.cover_alt }}">
+            </a>
+          {{ end }}
+        {{ end }}
+        <div class="paper-copy">
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="byline">{{ .Summary | plainify }}</p>
+          <div class="paper-actions">
+            <a href="{{ .RelPermalink }}">Project details →</a>
+            {{ range .Params.links }}<a href="{{ .url }}">{{ .label | default "Website" }} ↗</a>{{ end }}
+          </div>
+        </div>
+      </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

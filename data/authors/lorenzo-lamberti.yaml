@@ -15,8 +15,10 @@ role: "Postdoc Researcher"
 bio: "Lorenzo Lamberti Postdoc at ETH Zurich and IDSIA. His research revolves around miniaturized robotics and edge devices."
 affiliations:
   - name: "ETH Zurich"
+    short_name: "ETH Zürich"
     url: "https://iis.ee.ethz.ch/people.html"
   - name: "USI-SUPSI IDSIA"
+    short_name: "IDSIA"
     url: "https://idsia-robotics.github.io/nanorobotics/"
 links:
   - icon: "at-symbol"

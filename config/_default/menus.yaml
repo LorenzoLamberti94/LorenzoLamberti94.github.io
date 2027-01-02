@@ -1,18 +1,19 @@
-# Navigation Links
-#   To link a homepage widget, specify the URL as a hash `#` followed by the filename of the
-#     desired widget in your `content/home/` folder.
-#   The weight parameter defines the order that the links will appear in.
-
 main:
-  - name: Bio
-    identifier: aeb67e1f
-    url: /
+  - name: News
+    url: /#news
+    weight: 5
+  - name: Research
+    url: /#research
     weight: 10
-  - name: Papers
-    identifier: d9f0a5cc
-    url: /publications/
+  - name: Presentations
+    url: /#presentations
     weight: 20
-  - name: CV
-    identifier: 4702c7f4
-    url: /cv/
+  - name: Open-source
+    url: /#open-source
     weight: 30
+  - name: Personal projects
+    url: /#personal-projects
+    weight: 40
+  - name: Hobbies
+    url: /#hobbies
+    weight: 50

@@ -1,3 +1,9 @@
 [submodule "cv"]
 	path = cv
 	url = https://github.com/LorenzoLamberti94/cv
+[submodule "slides"]
+	path = slides
+	url = https://github.com/LorenzoLamberti94/slides.git
+[submodule "website-media"]
+	path = website-media
+	url = https://github.com/LorenzoLamberti94/website-media.git

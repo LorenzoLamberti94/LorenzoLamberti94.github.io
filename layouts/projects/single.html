@@ -1,0 +1,17 @@
+{{ define "main" }}
+<main class="folio folio-width detail" data-pagefind-body>
+  {{ if .Params.personal }}
+    <a class="folio-link" href="{{ site.Home.RelPermalink }}#personal-projects">← Personal projects</a>
+  {{ else }}
+    <a class="folio-link" href="{{ site.Home.RelPermalink }}#open-source">← Open-source</a>
+  {{ end }}
+  <h1 data-pagefind-meta="title">{{ if .Params.logo }}{{ partial "portfolio/project-logo.html" . }}{{ else }}{{ .Title }}{{ end }}</h1>
+  {{ partial "portfolio/video.html" . }}
+  {{ .Content }}
+  {{ if .Params.personal }}
+    {{ partial "portfolio/links.html" . }}
+  {{ else }}
+    {{ range .Params.links }}{{ partial "portfolio/project-link.html" . }}{{ end }}
+  {{ end }}
+</main>
+{{ end }}

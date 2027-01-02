@@ -1,5 +1,7 @@
 # [The Hugo Academic CV](https://github.com/HugoBlox/hugo-theme-academic-cv)
 
+**Updating Lorenzo’s site** · [Import papers, add presentations and manage project media](scripts/README.md)
+
 <p align="center">
   <a href="https://hugoblox.com/templates/academic-cv?utm_source=github&utm_medium=readme&utm_content=cta_top"><b>Deploy Free (60s)</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;

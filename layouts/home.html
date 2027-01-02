@@ -1,0 +1,71 @@
+{{ define "main" }}
+{{ $author := index hugo.Data.authors .Params.profile }}
+{{ $photo := resources.Get (printf "media/authors/%s.jpg" .Params.profile) }}
+<main class="folio folio-width folio-home" id="about">
+  <section aria-label="About" class="intro">
+    <div class="intro-name">
+      <h1>{{ $author.name.display }}</h1>
+      <p class="position">{{ .Params.role }} at
+        {{ range $i, $a := $author.affiliations }}{{ if $i }} and {{ end }}<a href="{{ $a.url }}">{{ $a.short_name | default $a.name }}</a>{{ end }}
+      </p>
+    </div>
+    <div class="intro-body">
+      {{ .Content }}
+      <div class="folio-social">
+        {{ $labels := dict "at-symbol" "Email" "brands/linkedin" "LinkedIn" "brands/github" "GitHub" "academicons/google-scholar" "Google Scholar" "academicons/orcid" "ORCID" }}
+        {{ range $icon := slice "at-symbol" "academicons/google-scholar" "brands/github" "brands/linkedin" "academicons/orcid" }}
+          {{ range where $author.links "icon" $icon }}
+            <a href="{{ .url }}" aria-label="{{ index $labels $icon }}">{{ partial "functions/get_icon" (dict "name" (cond (eq $icon "at-symbol") "hero/envelope" $icon) "attributes" (printf "aria-hidden=%q" "true")) }}<span>{{ index $labels $icon }}</span></a>
+          {{ end }}
+        {{ end }}
+        {{ with site.GetPage "/cv" }}{{ with .Params.pdf }}
+          <a class="cv-download" href="{{ . | relURL }}" download aria-label="Download CV as PDF" title="Download CV (PDF)">
+            {{ partial "functions/get_icon" (dict "name" "hero/arrow-down-tray" "attributes" "aria-hidden=\"true\"") }}CV
+          </a>
+        {{ end }}{{ end }}
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="{{ $photo.RelPermalink }}" alt="{{ $author.name.display }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" fetchpriority="high">
+      {{ partial "portfolio/drone.html" . }}
+    </div>
+  </section>
+  <div class="folio-work">
+    {{ with .Params.news }}
+      <section id="news" class="folio-section" aria-label="News">
+        <h2>News</h2>
+        <div>
+          <ul>
+            {{ range first 6 . }}<li><span>{{ .month }}</span><div>{{ .text | markdownify }}</div></li>{{ end }}
+          </ul>
+          {{ with after 6 . }}
+            <details>
+              <summary>Earlier news ({{ len . }})</summary>
+              <ul>
+                {{ range . }}<li><span>{{ .month }}</span><div>{{ .text | markdownify }}</div></li>{{ end }}
+              </ul>
+            </details>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+    {{ partial "portfolio/research.html" . }}
+    {{ partial "portfolio/presentations.html" . }}
+    {{ partial "portfolio/projects.html" . }}
+    {{ with site.GetPage "/hobbies" }}
+      <section id="hobbies" class="folio-section" aria-label="Hobbies">
+        <div class="section-title">
+          <h2>Hobbies</h2>
+          <a class="folio-link" href="{{ .RelPermalink }}">More about my hobbies →</a>
+        </div>
+        <ul class="hobby-list">
+          {{ $url := .RelPermalink }}
+          {{ range .Params.hobbies }}
+            <li><a href="{{ $url }}#{{ .id }}">{{ partial "portfolio/hobby-icon.html" .id }}{{ .name }}</a></li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  </div>
+</main>
+{{ end }}

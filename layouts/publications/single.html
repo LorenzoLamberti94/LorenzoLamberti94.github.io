@@ -1,0 +1,22 @@
+{{ define "main" }}
+<main class="folio folio-width detail" data-pagefind-body>
+  <a class="folio-link" href="{{ "publications/" | relURL }}">← All publications</a>
+  <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+  {{ partial "portfolio/byline.html" . }}
+  {{ with .Params.author_notes }}<p class="credit">* {{ index . 0 }}</p>{{ end }}
+  {{ partial "portfolio/links.html" . }}
+  {{ with (partial "portfolio/figure.html" .).url }}
+    <figure>
+      <a class="full-figure" href="{{ . }}"><img src="{{ . }}" alt="{{ $.Params.image_alt | default $.Title }}"></a>
+      {{ with $.Params.image_source }}
+        <figcaption class="credit"><a href="{{ . }}">{{ $.Params.image_credit }} ↗</a></figcaption>
+      {{ end }}
+    </figure>
+  {{ end }}
+  {{ partial "portfolio/video.html" . }}
+  {{ with .Params.abstract }}<h2>Abstract</h2><p>{{ . | markdownify }}</p>
+  {{ else }}{{ with .Params.summary }}<p>{{ . }}</p>{{ end }}{{ end }}
+  {{ .Content }}
+  {{ range .Params.funding }}<p class="credit">Funded by {{ .funder }}{{ with .grant }} ({{ . }}){{ end }}</p>{{ end }}
+</main>
+{{ end }}

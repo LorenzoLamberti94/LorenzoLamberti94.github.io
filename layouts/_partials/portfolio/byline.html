@@ -1,0 +1,18 @@
+{{ $name := (index hugo.Data.authors site.Home.Params.profile).name.display }}
+<p class="byline">
+  {{- range $i, $author := .Params.authors -}}
+    {{- if $i }}, {{ end -}}
+    {{- if eq $name $author }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end -}}
+    {{- with $.Params.author_notes }}{{ if lt $i (len .) }}<sup title="{{ index . $i }}">*</sup>{{ end }}{{ end -}}
+  {{- end -}}
+</p>
+{{ $venue := .Params.publication }}
+{{ if reflect.IsMap $venue }}{{ $venue = $venue.short_name | default $venue.name }}{{ end }}
+{{ $venue = .Params.venue | default $venue | default "" | markdownify | plainify | htmlUnescape }}
+{{ $year := .Date.Format "2006" }}
+<p class="venue">
+  <span>{{ $venue }}{{ if not (in $venue $year) }} {{ $year }}{{ end }}</span>
+  {{ range .Params.awards }}
+    <span class="paper-award">{{ partial "functions/get_icon" (dict "name" "hero/trophy") }}{{ .name }}</span>
+  {{ end }}
+</p>

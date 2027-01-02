@@ -1,0 +1,6 @@
+<div class="slider-controls" hidden>
+  <button type="button" data-shift="-1" aria-label="{{ .previous }} {{ .item }}" aria-controls="{{ .id }}">← {{ .previous }}</button>
+  <input type="range" aria-label="First visible {{ .item }}" aria-controls="{{ .id }}" min="1" value="1" step="1" max="{{ .count }}">
+  <output aria-live="polite"></output>
+  <button type="button" data-shift="1" aria-label="{{ .next }} {{ .item }}" aria-controls="{{ .id }}">{{ .next }} →</button>
+</div>

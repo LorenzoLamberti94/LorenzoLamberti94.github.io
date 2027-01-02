@@ -5,14 +5,18 @@
   "packageManager": "pnpm@10.14.0",
   "description": "Academic CV starter template for Hugo Blox with Tailwind CSS v4",
   "scripts": {
-    "dev": "hugo server --disableFastRender",
-    "build": "hugo --minify && pnpm run pagefind",
+    "stars": "node scripts/github-stars.mjs",
+    "presentations": "node scripts/presentations.mjs",
+    "dev": "pnpm run presentations && hugo server --disableFastRender",
+    "build": "pnpm run presentations && hugo --minify && pnpm run pagefind",
     "pagefind": "pagefind --site public"
   },
   "dependencies": {
+    "@napi-rs/canvas": "1.0.13",
     "@tailwindcss/cli": "^4.1.12",
     "@tailwindcss/typography": "^0.5.10",
     "pagefind": "^1.4.0",
+    "pdfjs-dist": "6.5.438",
     "preact": "^10.27.2",
     "tailwindcss": "^4.1.12"
   }

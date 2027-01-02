@@ -1,0 +1,15 @@
+<svg class="rover" viewBox="0 0 34 22" shape-rendering="crispEdges" fill="#172641" aria-hidden="true">
+  <path d="M4 1h2v8h2v2h4V7h2V5h-1V2h1V1h11v1h2v5h-2v1h-6v3h6V9h3V8h3v3h-3v2h-1v2h-1v4H5v-2H3v-2H2v-4h2z"/>
+  <path fill="#8ca8ca" d="M5 11h7v1h12v2H4v-2h1zM14 8h3v3h-3z"/>
+  <path fill="#f3f7ff" d="M14 2h7v4h-7zM5 11h6v1h12v1H5z"/>
+  <path fill="#4c80f3" d="M4 14h21v2H4zM15 5h6v1h-6z"/>
+  <path fill="#6decff" d="M23 3h2v3h-2z"/>
+  <path fill="#ff9139" d="M4 0h2v2H4zm22 10h2v1h-2z"/>
+  {{ range $x := slice 3 12 21 }}
+    <g transform="translate({{ $x }} 15)">
+      <path d="M0 2h1V1h1V0h4v1h1v1h1v3H7v1H6v1H2V6H1V5H0z"/>
+      <path fill="#9ab3d0" d="M2 2h4v3H2z"/>
+      <path d="M3 3h2v1H3z"/>
+    </g>
+  {{ end }}
+</svg>

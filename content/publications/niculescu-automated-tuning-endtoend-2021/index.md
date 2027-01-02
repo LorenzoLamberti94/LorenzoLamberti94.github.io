@@ -1,4 +1,7 @@
 ---
+image_alt: Original PULP-DroNet and the NEMO/DORY and GAPflow variants
+image_credit: AICAS presentation, slide 19
+image_source: https://github.com/LorenzoLamberti94/slides/blob/main/2021%20AICAS%20-%20PULP-DroNet%20V2/AICAS%20Presentation.pdf#page=19
 title: Automated Tuning of End-to-end Neural Flight Controllers for Autonomous Nano-drones
 authors:
 - Vlad Niculescu

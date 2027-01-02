@@ -1,4 +1,7 @@
 ---
+image_alt: Search space for a temporal convolutional network optimized with PIT
+image_credit: Figure 1
+image_source: https://arxiv.org/pdf/2301.10281#page=5
 title: Lightweight Neural Architecture Search for Temporal Convolutional Networks
   at the Edge
 authors:

@@ -1,4 +1,7 @@
 ---
+image_alt: Two-stage pipeline that detects a license plate and reads its characters
+image_credit: Figure 1
+image_source: https://arxiv.org/pdf/2607.09768#page=2
 title: Low-Power License Plate Detection and Recognition on a RISC-V Multi-Core MCU-Based
   Vision System
 authors:

@@ -1,0 +1,37 @@
+{{ $papers := (where site.RegularPages "Section" "publications").ByDate.Reverse }}
+{{ $selected := and .IsHome (gt (len (where $papers "Params.featured" true)) 0) }}
+<section id="research" class="folio-section" aria-label="Research" data-view="{{ if $selected }}selected{{ else }}all{{ end }}">
+  <div class="section-title">
+    {{ if .IsHome }}<h2>Research</h2>{{ else }}<h1>Publications</h1>{{ end }}
+    {{ if $selected }}
+      <nav class="paper-views" aria-label="Publications">
+        <a href="#research" data-view="selected" aria-current="true">Selected</a>
+        <a href="{{ "publications/" | relURL }}" data-view="all">All ({{ len $papers }})</a>
+      </nav>
+    {{ else }}
+      <a class="folio-link" href="{{ site.Home.RelPermalink }}#research">Back to home ↗</a>
+    {{ end }}
+  </div>
+  <div class="paper-list">
+    {{ range $papers }}
+      <article class="paper-row{{ if .Params.featured }} selected-paper{{ end }}"
+        {{ with .Params.selection_order }}style="--slot: {{ . }}"{{ end }}>
+        {{ $paper := . }}
+        {{ $figure := partial "portfolio/figure.html" . }}
+        {{ if $figure.url }}
+          <a class="paper-thumbnail" href="{{ $figure.url }}" target="_blank" rel="noopener" title="Open full-size figure">
+            <img loading="lazy" src="{{ $figure.thumb }}" alt="{{ $paper.Params.image_alt | default (printf "Figure from %s" $paper.Title) }}">
+          </a>
+        {{ end }}
+        <div class="paper-copy">
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          {{ partial "portfolio/byline.html" . }}
+          {{ partial "portfolio/links.html" . }}
+        </div>
+      </article>
+    {{ end }}
+  </div>
+  {{ if .IsHome }}
+    <a class="folio-link all-papers" href="{{ "publications/" | relURL }}">Full publication archive <span aria-hidden="true">→</span></a>
+  {{ end }}
+</section>

@@ -1,4 +1,7 @@
 ---
+image_alt: Comparison of PULP-DroNet and its smaller variants
+image_credit: Figure 2
+image_source: https://arxiv.org/pdf/2407.02405#page=3
 title: 'Tiny-PULP-Dronets: Squeezing Neural Networks for Faster and Lighter Inference
   on Multi-Tasking Autonomous Nano-Drones'
 authors:

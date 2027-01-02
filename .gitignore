@@ -45,6 +45,10 @@ node_modules/
 pagefind/
 static/pagefind/
 
+# Generated from the slides submodule by pnpm presentations
+/data/presentation_index.json
+/assets/presentation-covers/
+
 # ============================================================================
 # Operating System
 # ============================================================================

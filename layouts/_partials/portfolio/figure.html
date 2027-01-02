@@ -1,0 +1,11 @@
+{{/* The optional source URL also works in checkouts without the media archive. */}}
+{{ $url := .Params.figure_url }}
+{{ $thumb := $url }}
+{{ with partial "portfolio/media.html" (dict "page" . "pattern" "featured.*") }}
+  {{ $url = .RelPermalink }}
+  {{ $thumb = $url }}
+  {{ if and (ne .MediaType.SubType "gif") (reflect.IsImageResourceProcessable .) }}
+    {{ $thumb = (.Fit "640x480 webp q88").RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ return (dict "url" $url "thumb" $thumb) }}

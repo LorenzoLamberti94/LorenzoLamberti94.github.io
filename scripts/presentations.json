@@ -1,0 +1,54 @@
+{
+  "2026 CVPR - TinyDEVO": {
+    "id": "tinydevo", "title": "TinyDEVO: Event-based visual odometry on microcontrollers",
+    "venue": "CVPR Embedded Vision Workshop", "paper": "marchei-2026-cvpr"
+  },
+  "2026 ETH Zurich - How to write your first paper": {
+    "id": "first-paper", "title": "How to survive writing your first paper", "venue": "ETH Zürich"
+  },
+  "2025 NOMS - How far edge can we go": {
+    "id": "edge-computing", "title": "How far (edge) can we go? Part 2", "venue": "IEEE/IFIP NOMS"
+  },
+  "2024 - PhD Thesis": {
+    "id": "phd", "title": "Enabling multi-tasking AI-based perception on autonomous nano-UAVs",
+    "venue": "PhD defense, University of Bologna", "paper": "lamberti-phd-thesis-2024"
+  },
+  "2024 ERF - global local": {
+    "id": "global-local", "title": "Combining global and local perception for autonomous navigation on nano-UAVs",
+    "venue": "European Robotics Forum", "paper": "lamberti-combining-local-global-2024"
+  },
+  "2024 CAS-ED - Best Poster Award": {
+    "id": "event-perception", "title": "Event-based perception on autonomous nano-drones", "venue": "CAS-ED · Best Poster Award"
+  },
+  "2023 RAL - drone racing": {
+    "id": "drone-racing", "title": "A sim-to-real deep learning framework for autonomous nano-drone racing",
+    "venue": "IEEE RA-L", "paper": "lamberti-simto-real-deep-learning-based-2024"
+  },
+  "2023 DATE - exploration": {
+    "id": "exploration", "title": "Bio-inspired autonomous exploration with CNN-based object detection",
+    "venue": "DATE", "paper": "lamberti-bioinspired-autonomous-exploration-2023"
+  },
+  "2023 ICECS - Mahyar integration": {
+    "id": "anti-collision", "title": "Multi-sensory anti-collision design for autonomous nano-swarm exploration",
+    "venue": "IEEE ICECS", "paper": "pourjabar-anti-collision-2023"
+  },
+  "2022 AICAS - Tiny-PULP-Dronets": {
+    "id": "tiny-pulp-dronets", "title": "Tiny-PULP-Dronets: Faster and lighter inference on autonomous nano-drones",
+    "venue": "IEEE AICAS", "paper": "lamberti-tiny-pulp-dronets-squeezing-neural-2022"
+  },
+  "2022 CVPR - C-BREAD": {
+    "id": "hardware-aware", "title": "Hardware-aware neural network analysis", "venue": "AIX Summit"
+  },
+  "2021 AICAS - PULP-DroNet V2": {
+    "id": "flight-controllers", "title": "Automated tuning of end-to-end neural flight controllers for autonomous nano-drones",
+    "venue": "IEEE AICAS", "paper": "niculescu-automated-tuning-endtoend-2021"
+  },
+  "2021 ISCAS - License Plates": {
+    "id": "license-plates", "title": "Low-power license plate detection and recognition on a RISC-V microcontroller",
+    "venue": "IEEE ISCAS", "paper": "lamberti-low-power-license-plate-2021"
+  },
+  "2019 - Master's Degree": {
+    "id": "industrial-ocr", "title": "A deep learning solution for industrial OCR applications",
+    "venue": "Master’s defense, University of Bologna", "paper": "lamberti-industrial-ocr-2019"
+  }
+}

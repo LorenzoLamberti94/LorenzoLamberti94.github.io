@@ -1,0 +1,59 @@
+{{ define "main" }}
+<main class="folio folio-width detail hobbies-page" data-pagefind-body>
+  <a class="folio-link" href="{{ site.Home.RelPermalink }}#hobbies">← Back to home</a>
+  <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+  {{ range .Params.hobbies }}
+    <section id="{{ .id }}">
+      <h2>{{ partial "portfolio/hobby-icon.html" .id }}{{ .name }}</h2>
+      <p>{{ .text }}</p>
+      {{ with .band }}
+        {{ $band := . }}
+        <div class="band">
+          {{ with resources.Get (printf "website-media/%s" .logo) }}
+            <img src="{{ .RelPermalink }}" alt="{{ $band.name }} lips logo" width="104" height="104">
+          {{ end }}
+          <div>
+            <h3>{{ .name }}</h3>
+            <div class="paper-actions">
+              <a href="{{ .facebook }}">{{ partial "functions/get_icon" (dict "name" "brands/facebook") }}Facebook ↗</a>
+              <a href="{{ .channel }}">{{ partial "functions/get_icon" (dict "name" "brands/youtube") }}YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+      {{ end }}
+      {{ with .songs }}
+        <ul class="recordings">
+          {{ range . }}
+            {{ $watch := printf "https://www.youtube.com/watch?v=%s" .youtube }}
+            <li>
+              <a href="{{ $watch }}" data-song="{{ .youtube }}" aria-controls="song-player">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg>
+                <span>{{ .title }}</span>
+                {{ with .note }}<small>{{ . }}</small>{{ end }}
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+        <aside id="song-player" aria-label="Music video" hidden>
+          <div><a target="_blank" rel="noopener" title="Open on YouTube"></a>
+            <button type="button" aria-label="Close video">×</button>
+          </div>
+        </aside>
+      {{ end }}
+      {{ with .gear }}
+        <div class="gear">
+          {{ range . }}
+            <div><h3>{{ .label }}</h3>
+              <ul>{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+            </div>
+          {{ end }}
+        </div>
+      {{ end }}
+    </section>
+  {{ end }}
+  {{ .Content }}
+</main>
+{{ with resources.Get "js/music-links.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" defer></script>
+{{ end }}
+{{ end }}

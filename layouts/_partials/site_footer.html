@@ -1,0 +1,8 @@
+<footer class="folio-footer" data-pagefind-ignore>
+  <span>© {{ now.Year }} {{ (index hugo.Data.authors site.Home.Params.profile).name.display }}</span>
+  <span>Built with <a href="https://hugoblox.com/">Hugo Blox</a></span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+{{ if or .IsHome (in (slice "presentations" "publications") .Section) }}
+  {{ partial "portfolio/viewer.html" . }}
+{{ end }}

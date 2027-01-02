@@ -1,0 +1,5 @@
+{{ if eq .type "site" }}
+  <a class="repo-link" href="{{ .url }}">{{ .label | default "Website" }} ↗</a>
+{{ else }}
+  {{ partial "portfolio/repository.html" .url }}
+{{ end }}

@@ -1,0 +1,38 @@
+<dialog id="pdf-viewer" data-pagefind-ignore aria-labelledby="pdf-title">
+  <div class="pdf-shell">
+    <div class="pdf-head">
+      <h2 id="pdf-title"></h2>
+      <button type="button" data-command="share" aria-label="Copy link to this slide" title="Copy link to this slide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M9 15l6-6M7 10l-3 3a5 5 0 007 7l3-3m-4-10 3-3a5 5 0 017 7l-3 3"/>
+        </svg>
+      </button>
+      <span class="pdf-notice" role="status"></span>
+      <a class="pdf-download" download>Download PDF</a>
+      <button type="button" data-command="close" aria-label="Close presentation" autofocus>×</button>
+    </div>
+    <div class="pdf-stage">
+      <div class="pdf-sheet"></div>
+      <p class="pdf-message" role="status"></p>
+    </div>
+    <div class="pdf-controls">
+      <div class="pdf-paging">
+        <button type="button" data-command="previous" aria-label="Previous slide">←</button>
+        <input type="number" aria-label="Slide number" min="1" value="1" inputmode="numeric">
+        <span class="pdf-total"></span>
+        <button type="button" data-command="next" aria-label="Next slide">→</button>
+      </div>
+      <div class="pdf-zoom">
+        <button type="button" data-command="smaller" aria-label="Zoom out">−</button>
+        <button type="button" data-command="fit" aria-label="Fit to screen">Fit</button>
+        <button type="button" data-command="larger" aria-label="Zoom in">+</button>
+        <button type="button" data-command="expand" aria-label="Full screen">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+{{ with resources.Get "js/viewer.js" | fingerprint }}
+  <script src="{{ .RelPermalink }}" type="module"></script>
+{{ end }}

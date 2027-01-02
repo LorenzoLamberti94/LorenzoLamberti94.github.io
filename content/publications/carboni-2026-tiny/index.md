@@ -1,4 +1,12 @@
 ---
+featured: true
+selection_order: 3
+venue: arXiv
+image_credit: Figure 5
+image_source: https://arxiv.org/html/2603.01850v1#S5.F5
+summary: Multiple nano-drones train a shared neural radiance field to reconstruct a scene in 3D.
+image_alt: Tiny-DroNeRF data collection and a comparison of photographs with reconstructed views
+figure_url: https://arxiv.org/html/2603.01850v1/images/5-infield-results.png
 title: 'Tiny-DroNeRF: Tiny Neural Radiance Fields Aboard Federated Learning-Enabled
   Nano-Drones'
 authors:

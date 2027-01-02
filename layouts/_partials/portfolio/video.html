@@ -1,0 +1,28 @@
+{{ $video := .Params.video_url }}
+{{ if not (or .Params.youtube_id $video) }}
+  {{ $demo := partial "portfolio/media.html" (dict "page" . "pattern" "demo.mp4") }}
+  {{ with $demo | default (partial "portfolio/media.html" (dict "page" . "pattern" "preview.mp4")) }}{{ $video = .RelPermalink }}{{ end }}
+{{ end }}
+{{ if .Params.youtube_id }}
+  {{ if not (findRE "^[A-Za-z0-9_-]{11}$" .Params.youtube_id) }}{{ errorf "Invalid youtube_id in %s" .File.Path }}{{ end }}
+  <iframe class="project-video" loading="lazy" title="{{ .Title }} video"
+    src="https://www.youtube-nocookie.com/embed/{{ .Params.youtube_id }}"
+    referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+{{ else if $video }}
+  {{ $poster := .Params.map_preview }}
+  {{ with partial "portfolio/media.html" (dict "page" . "pattern" "poster.*") }}
+    {{ $poster = .RelPermalink }}
+  {{ end }}
+  <video class="project-video" controls playsinline preload="none" aria-label="{{ .Title }} demo"
+    {{ with $poster }}poster="{{ . }}"{{ end }}>
+    <source src="{{ $video }}" type="video/mp4">
+    {{ with partial "portfolio/media.html" (dict "page" . "pattern" "captions.vtt") }}
+      <track kind="captions" src="{{ .RelPermalink }}" srclang="{{ $.Params.caption_language | default "en" }}" default>
+    {{ end }}
+    <a href="{{ $video }}">Download the video</a>
+  </video>
+{{ else if .Params.map_preview }}
+  <a class="project-cover" href="{{ (index .Params.links 0).url }}">
+    <img src="{{ .Params.map_preview }}" alt="{{ .Params.cover_alt }}">
+  </a>
+{{ end }}

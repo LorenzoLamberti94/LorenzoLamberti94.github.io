@@ -1,4 +1,7 @@
 ---
+image_alt: Nano-drone racing arena and the onboard equipment used for flight
+image_credit: Figure 2
+image_source: https://arxiv.org/pdf/2312.08991#page=3
 title: A Sim-to-Real Deep Learning-Based Framework for Autonomous Nano-Drone Racing
 authors:
 - Lorenzo Lamberti

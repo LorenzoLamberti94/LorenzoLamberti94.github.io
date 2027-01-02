@@ -1,0 +1,39 @@
+{{ $talks := hugo.Data.presentation_index | default slice }}
+{{ if not $talks }}{{ warnf "Run pnpm presentations to generate the presentation covers and index." }}{{ end }}
+<section id="presentations" class="folio-section" aria-label="Presentations">
+  {{ if not .IsHome }}
+    <a class="folio-link talk-back" href="{{ site.Home.RelPermalink }}#presentations">← Back to home</a>
+  {{ end }}
+  <div class="section-title">
+    {{ if .IsHome }}
+      <h2>Presentations<a class="talk-page" href="{{ "presentations/" | relURL }}" aria-label="Open presentations on a separate page" title="Open presentations on a separate page">↗</a></h2>
+    {{ else }}
+      <h1>Presentations</h1>
+    {{ end }}
+    {{ partial "portfolio/slider.html" (dict "id" "talk-track" "count" (len $talks) "item" "presentation" "previous" "Newer" "next" "Older") }}
+  </div>
+  <div class="slider-track" id="talk-track" tabindex="0" role="group" aria-label="Presentations, newest to oldest">
+    {{ range $talk := $talks }}
+      {{ $first := index .files 0 }}
+      {{ $url := partial "portfolio/deck-url.html" $first }}
+      <article class="talk">
+        <a class="talk-cover" href="{{ $url }}" data-deck="{{ $first.id }}" data-title="{{ .title }}" aria-label="View {{ .title }}">
+          {{ with resources.Get (printf "presentation-covers/%s.webp" $first.id) }}
+            <img loading="lazy" width="{{ .Width }}" height="{{ .Height }}" src="{{ .RelPermalink }}" alt="">
+          {{ end }}
+          <span>{{ if eq $first.kind "Poster" }}Poster{{ else }}{{ $first.pages }} slides{{ end }}</span>
+        </a>
+        <p>{{ .venue }}{{ if and .venue .year }} · {{ end }}{{ .year }}</p>
+        <h3><a href="{{ $url }}" data-deck="{{ $first.id }}" data-title="{{ .title }}">{{ .title }}</a></h3>
+        <div class="paper-actions">
+          {{ range .files }}
+            <a href="{{ partial "portfolio/deck-url.html" . }}" data-deck="{{ .id }}" data-title="{{ $talk.title }}">{{ .kind }}</a>
+          {{ end }}
+          {{ with .paper }}{{ with site.GetPage (printf "/publications/%s" .) }}
+            <a href="{{ .RelPermalink }}">Paper ↗</a>
+          {{ end }}{{ end }}
+        </div>
+      </article>
+    {{ end }}
+  </div>
+</section>

@@ -22,7 +22,7 @@ hugoblox:
     avatar_shape: circle
   header:
     enable: true
-    style: navbar
+    style: portfolio
     sticky: true
     align: center
     search: true

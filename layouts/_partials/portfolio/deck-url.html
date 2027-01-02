@@ -1,0 +1,4 @@
+{{ $pdf := resources.Get (printf "decks/%s" .path) }}
+{{ if not $pdf }}{{ errorf "Missing slides/%s. Initialize the slides submodule and run pnpm presentations." .path }}{{ end }}
+{{ $copy := resources.Copy (printf "decks/%s.pdf" .id) $pdf }}
+{{ return $copy.RelPermalink }}

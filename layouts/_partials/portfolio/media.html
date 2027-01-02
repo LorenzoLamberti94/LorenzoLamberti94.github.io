@@ -1,0 +1,7 @@
+{{/* Local page resources override the archive. Only referenced media get published. */}}
+{{ $asset := .page.Resources.GetMatch .pattern }}
+{{ if not $asset }}
+  {{ $path := printf "website-media/%s/%s/%s" .page.Section .page.File.ContentBaseName .pattern }}
+  {{ $asset = resources.GetMatch $path }}
+{{ end }}
+{{ return $asset }}

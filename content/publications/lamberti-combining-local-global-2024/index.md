@@ -1,4 +1,7 @@
 ---
+image_alt: Pipeline combining local obstacle avoidance and global navigation
+image_credit: Figure 1
+image_source: https://arxiv.org/pdf/2403.11661#page=2
 title: Combining Local and Global Perception for Autonomous Navigation on Nano-UAVs
 authors:
 - Lorenzo Lamberti

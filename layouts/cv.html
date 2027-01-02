@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{ $profile := index hugo.Data.authors site.Home.Params.profile }}
+<main class="folio folio-width resume" data-pagefind-body>
+  <div class="section-title">
+    <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+    {{ with .Params.pdf }}<a class="folio-link" href="{{ . | relURL }}" download>Download PDF ↓</a>{{ end }}
+  </div>
+  {{ .Content }}
+  <section>
+    <h2>Experience</h2>
+    {{ range $profile.experience }}
+      <article>
+        <span>{{ if .start }}{{ .start }} – {{ .end | default "Present" }}{{ else }}{{ .end }}{{ end }}</span>
+        <div>
+          <h3>{{ .role }}</h3>
+          <p>{{ if .button }}<a href="{{ .button.url }}">{{ .org }}</a>{{ else }}{{ .org }}{{ end }}</p>
+          {{ with .summary }}<div class="resume-notes">{{ . | markdownify }}</div>{{ end }}
+        </div>
+      </article>
+    {{ end }}
+  </section>
+  <section>
+    <h2>Education</h2>
+    {{ range $profile.education }}
+      <article>
+        <span>{{ .start }} – {{ .end }}</span>
+        <div><h3>{{ .degree }}</h3><p>{{ .institution }}</p>{{ with .summary }}<p class="resume-notes">{{ . }}</p>{{ end }}</div>
+      </article>
+    {{ end }}
+  </section>
+  <section>
+    <h2>Awards</h2>
+    {{ range $profile.awards }}
+      <article>
+        <span>{{ substr .date 0 4 }}</span>
+        <div><h3>{{ .title }}</h3><p>{{ .awarder }}</p></div>
+      </article>
+    {{ end }}
+  </section>
+</main>
+{{ end }}

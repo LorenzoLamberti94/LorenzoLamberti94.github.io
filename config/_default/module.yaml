@@ -27,3 +27,20 @@ mounts:
     target: layouts
   - source: assets
     target: assets
+  - source: slides
+    target: assets/decks
+    files: ['**/*.pdf', '**/*.PDF']
+  - source: website-media
+    target: assets/website-media
+    files: ['publications/**', 'projects/**', 'hobbies/**']
+  - source: static
+    target: static
+  - source: node_modules/pdfjs-dist
+    target: static/vendor/pdfjs
+    files:
+      - 'legacy/build/pdf{,.worker,.renderer}.min.mjs'
+      - 'cmaps/**'
+      - 'standard_fonts/**'
+      - 'iccs/**'
+      - 'wasm/**'
+      - LICENSE

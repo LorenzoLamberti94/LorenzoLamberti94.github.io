@@ -39,6 +39,9 @@ jobs:
         # Fetch history for Hugo's .GitInfo and .Lastmod
         fetch-depth: 0
 
+    - name: Check out presentation PDFs and website media
+      run: git submodule update --init --depth 1 -- slides website-media
+
     - name: Setup Node.js
       uses: actions/setup-node@v6
       with:
@@ -125,6 +128,12 @@ jobs:
     - name: Setup Pages
       id: pages
       uses: actions/configure-pages@v5
+
+    - name: Generate presentation index and covers
+      run: pnpm run presentations
+
+    - name: Refresh public GitHub star counts
+      run: pnpm run stars
 
     - name: Build with Hugo
       env:

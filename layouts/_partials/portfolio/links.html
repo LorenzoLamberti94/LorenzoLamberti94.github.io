@@ -1,0 +1,26 @@
+{{ $links := partial "functions/build_links" (dict "page" . "is_list" (not .IsPage)) }}
+{{ $labels := dict "preprint" "arXiv" "doi" "DOI" "code" "Code" "pdf" "PDF" "video" "Video" "site" "Website" }}
+<div class="paper-actions">
+  {{ range $link := $links }}
+    {{ if ne .type "bibtex" }}
+      {{ $url := .url }}
+      {{ with $.Resources.GetMatch $url }}{{ $url = .RelPermalink }}{{ end }}
+      <a href="{{ $url }}">{{ partial "functions/get_icon" (dict "name" .icon) }}{{ .label | default (index $labels .type) | default (humanize .type) }}</a>
+    {{ end }}
+  {{ end }}
+  {{ if eq .Section "publications" }}
+    {{ range where (hugo.Data.presentation_index | default slice) "paper" .File.ContentBaseName }}
+      {{ range .files }}
+        <a href="{{ partial "portfolio/deck-url.html" . }}" data-deck="{{ .id }}" data-title="{{ $.Title }}">
+          {{ partial "functions/get_icon" (dict "name" "hero/document-text") }}{{ .kind }}
+        </a>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ with .Resources.GetMatch "cite.bib" }}
+    <button class="js-cite-clipboard" data-filename="{{ .RelPermalink }}" type="button" title="Copy BibTeX">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2m6-16h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2"/></svg>
+      <span>BibTeX</span>
+    </button>
+  {{ end }}
+</div>
