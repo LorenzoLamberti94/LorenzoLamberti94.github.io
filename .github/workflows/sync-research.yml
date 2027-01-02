@@ -1,0 +1,45 @@
+name: Sync research papers
+
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-research
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && github.repository == 'LorenzoLamberti94/LorenzoLamberti94.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m pip install PyYAML==6.0.3 lxml==6.0.2
+      - run: python -m unittest discover -s scripts
+      - name: Import new complete papers
+        run: python scripts/sync_research.py
+      - name: Publish additions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- 'content/publications/*/index.md'
+          if git diff --cached --quiet; then
+            echo "No new papers to publish." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Add newly indexed research papers"
+          git push origin HEAD:main
+          # A push with GITHUB_TOKEN does not trigger the normal push workflow.
+          gh workflow run deploy.yml --ref main

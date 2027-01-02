@@ -32,7 +32,13 @@ Include the updated `slides` pointer with your website changes. The GitHub Pages
 
 On the website, click a cover to browse slides. Use the arrow keys, swipe or type a slide number. Zoom to read posters. The link icon copies a URL that opens at the current slide. The original PDFs remain available for download and through ordinary links when JavaScript is disabled.
 
-## Import papers
+## Automatic publication updates
+
+[Sync research papers](../.github/workflows/sync-research.yml) runs on GitHub every Monday at 05:23 UTC. It reads the public Scholar profile, adds new papers to Research → All and the archive, and dispatches the Pages deployment when there are additions. The Selected list stays curated by hand. If Scholar is unavailable, the job checks the public ORCID record and uses Crossref metadata for matching DOIs. It skips corrections and retries incomplete records later. A trailing ellipsis in Scholar’s author list becomes “et al.”. The job leaves existing pages and images alone.
+
+Use Actions → Sync research papers → Run workflow for an optional extra check. GitHub can disable scheduled jobs on public repositories after 60 days without activity. Re-enable the workflow in Actions if needed.
+
+## Manual import
 
 Run these commands from the repository root. The importer reads `ids.google_scholar` from [the author profile](../data/authors/lorenzo-lamberti.yaml).
 
@@ -47,7 +53,7 @@ Install the two packages once per Python environment. The first run with `--dry-
 - Existing pages, drafts and sidecar files stay untouched. The script checks the Scholar record ID and a normalized title, ignoring case, accents and punctuation. Keep `scholar_id` when changing an imported title.
 - An incomplete record, including a truncated author or venue list, becomes a draft. Complete the missing fields, set the publication date and remove `draft: true` to show it. For a known year without a month or day, January 1 is the sorting default.
 - Scholar often returns initials. Edit names and publication details directly in the new Markdown. For a DOI or arXiv link, follow [this example](../content/publications/crupi-adaptive-ai-2026/index.md). For a Cite button, put a verified `cite.bib` next to `index.md`.
-- The importer runs on demand. It leaves the separate `publications.bib` workflow alone. Review new folders with `git status` before publishing.
+- The manual command also saves incomplete records as drafts. It leaves the separate `publications.bib` workflow alone. Review new folders with `git status` before publishing.
 
 ### If Scholar requests verification
 

@@ -11,6 +11,15 @@ imports:
 
 # Install any Hugo Blox within the `hugo-blox/blox/` folder
 mounts:
+  # Keep the starter examples available locally without publishing or indexing them.
+  - source: content
+    target: content
+    excludeFiles:
+      - 'courses/hugo-blox/**'
+      - 'slides/example/**'
+      - 'events/example/**'
+      - 'blog/{data-visualization,get-started,notebook-onboarding,project-management,second-brain,teach-courses}/**'
+      - '{courses,blog,events}/_index.md'
   - source: hugo-blox/blox/community
     target: layouts/_partials/blox/community/
     files:
