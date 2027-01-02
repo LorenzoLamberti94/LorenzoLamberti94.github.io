@@ -42,3 +42,17 @@ class ScheduledResearchTest(unittest.TestCase):
     def test_unsafe_or_missing_metadata(self):
         for title in ["Truncated…", "{{< example >}}"]:
             self.assertFalse(job.eligible(job.publication(title, ["A Name"], "Journal", "2026")))
+
+    @patch.object(job, "urlopen")
+    def test_arxiv_feed_checks_identity_and_extracts_id(self, request):
+        data = b"""<feed xmlns="http://www.w3.org/2005/Atom">
+          <link href="https://orcid.org/test"/>
+          <entry><id>https://arxiv.org/abs/2601.12345v2</id>
+          <published>2026-01-15T00:00:00Z</published><title>New article</title>
+          <author><name>Lorenzo Lamberti</name></author></entry></feed>"""
+        request.side_effect = [io.BytesIO(data), io.BytesIO(data)]
+        page, = job.arxiv_papers("author", "test")
+        self.assertEqual(page["hugoblox"]["ids"]["arxiv"], "2601.12345")
+        self.assertEqual(page["date"], "2026-01-15")
+        with self.assertRaises(ValueError):
+            list(job.arxiv_papers("author", "other"))

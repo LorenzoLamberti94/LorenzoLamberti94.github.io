@@ -34,7 +34,7 @@ On the website, click a cover to browse slides. Use the arrow keys, swipe or typ
 
 ## Automatic publication updates
 
-[Sync research papers](../.github/workflows/sync-research.yml) runs on GitHub every Monday at 05:23 UTC. It reads the public Scholar profile, adds new papers to Research → All and the archive, and dispatches the Pages deployment when there are additions. The Selected list stays curated by hand. If Scholar is unavailable, the job checks the public ORCID record and uses Crossref metadata for matching DOIs. It skips corrections and retries incomplete records later. A trailing ellipsis in Scholar’s author list becomes “et al.”. The job leaves existing pages and images alone.
+[Sync research papers](../.github/workflows/sync-research.yml) runs on GitHub every Monday at 05:23 UTC. It reads the public Scholar profile, adds new papers to Research → All and the archive, and dispatches the Pages deployment when there are additions. The Selected list stays curated by hand. If Scholar is unavailable, the job checks both the public ORCID record and the ORCID-linked arXiv author feed. It uses Crossref metadata for matching DOIs. It skips corrections and retries incomplete records later. A trailing ellipsis in Scholar’s author list becomes “et al.”. The job leaves existing pages and images alone.
 
 Use Actions → Sync research papers → Run workflow for an optional extra check. GitHub can disable scheduled jobs on public repositories after 60 days without activity. Re-enable the workflow in Actions if needed.
 
